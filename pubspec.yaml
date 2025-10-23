@@ -9,6 +9,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_modular: ^6.4.1
+  dio: ^5.9.0
+  google_fonts: ^5.1.0
+  material_color_utilities: ^0.11.1
+  card_swiper: ^2.0.1
+  cupertino_icons: ^1.0.2
 
 dev_dependencies:
   flutter_test:
