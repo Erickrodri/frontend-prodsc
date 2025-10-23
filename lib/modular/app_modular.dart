@@ -6,7 +6,7 @@ import 'package:prodsc/modular/home_module.dart';
 class AppModule extends Module {
   @override
   void binds(Injector i) {
-    i.addSingleton<ClientService>(() => ClientService());
+    i.add(ClientService.new);
   }
 
   @override
@@ -14,4 +14,7 @@ class AppModule extends Module {
     r.module('/', module: AuthModule());
     r.module('/home', module: HomeModule());
   }
+
+  @override
+  List<Module> get imports => [AuthModule(), HomeModule()];
 }
