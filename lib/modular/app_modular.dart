@@ -14,7 +14,4 @@ class AppModule extends Module {
     r.module('/', module: AuthModule());
     r.module('/home', module: HomeModule());
   }
-
-  @override
-  List<Module> get imports => [AuthModule(), HomeModule()];
 }

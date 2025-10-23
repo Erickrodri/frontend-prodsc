@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:prodsc/src/auth/presentation/bloc/auth_bloc.dart';
 import 'package:prodsc/src/auth/presentation/bloc/auth_state.dart';
+import 'package:prodsc/src/auth/presentation/widgets/auth_background.dart';
+import 'package:prodsc/src/auth/presentation/widgets/auth_form_widget.dart';
 
 class AuthPage extends StatelessWidget {
   const AuthPage({super.key});
@@ -13,26 +15,22 @@ class AuthPage extends StatelessWidget {
       create: (context) => Modular.get<AuthBloc>(),
       child: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is AuthLoading) {
-            // TODO: Mostrar loading indicator
-          } else if (state is AuthSuccess) {
-            // TODO: Navegar a HomePage
+          if (state is AuthSuccess) {
             Modular.to.navigate('/home/');
           } else if (state is AuthError) {
-            // TODO: Mostrar error message
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: Colors.red,
+              ),
             );
           }
         },
         child: Scaffold(
-          appBar: AppBar(
-            title: const Text('Auth'),
-          ),
-          body: const Center(
-            child: Text('Auth Page'),
-            // TODO: Agregar TextFormFields para username y password
-            // TODO: Agregar botón para disparar LoginSubmitted event
+          body: AuthBackground(
+            textTitle: 'Bienvenido',
+            textSubtitle: 'Inicia sesión para continuar',
+            child: const AuthFormWidget(),
           ),
         ),
       ),
